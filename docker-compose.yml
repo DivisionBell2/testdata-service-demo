@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: testdata_demo_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-demo_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-testdata_demo}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - testdata_demo_network
+
+volumes:
+  postgres_data:
+
+networks:
+  testdata_demo_network:
+    driver: bridge

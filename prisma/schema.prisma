@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Env {
+  staging
+  demo
+}
+
+model Fixture {
+  id        Int      @id @default(autoincrement())
+  kind      String
+  env       Env
+  payload   Json
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("fixtures")
+}
+
+model Account {
+  id        Int      @id @default(autoincrement())
+  kind      String?
+  env       Env
+  payload   Json?
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("accounts")
+}
